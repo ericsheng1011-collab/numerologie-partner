@@ -121,19 +121,21 @@ ul { list-style: none; }
 
 /* ── Hero ── */
 .hero {
+  /* PLV1.jpg is 1719×2351. Cap the portrait by the viewport so the full
+     frame fits beside the copy without cropping head, sides, or sandals. */
+  --hero-photo-max: calc(100svh - 5.25rem);
   position: relative;
   background: var(--cobalt);
   color: var(--cream);
-  overflow: hidden;
-  min-height: clamp(420px, 72vh, 640px);
   display: grid;
   align-items: stretch;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  min-height: inherit;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1fr) min(46vw, calc(var(--hero-photo-max) * 1719 / 2351));
+  align-items: stretch;
 }
 
 .hero-copy {
@@ -189,15 +191,14 @@ ul { list-style: none; }
 
 .hero-media {
   position: relative;
-  min-height: 320px;
-  background: #2f5a9e;
+  min-width: 0;
+  background: var(--cobalt);
 }
 
 .hero-media img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
+  display: block;
 }
 
 .hero-note {
@@ -820,7 +821,6 @@ textarea { min-height: 140px; resize: vertical; }
 
 /* ── Responsive ── */
 @media (max-width: 900px) {
-  .hero-grid,
   .grid-2,
   .grid-2-asymmetric,
   .contact-layout {
@@ -832,8 +832,12 @@ textarea { min-height: 140px; resize: vertical; }
     grid-template-columns: 1fr 1fr;
   }
   .stat-row { grid-template-columns: 1fr 1fr; }
-  .hero-media { min-height: 280px; max-height: 420px; }
-  .hero-media img { max-height: 420px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-media img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
 }
 
 @media (max-width: 720px) {
@@ -862,13 +866,6 @@ textarea { min-height: 140px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .look-card img { transition: none; }
-}
-
-/* Fix: keep portrait hero photo from stretching the hero on wide screens */
-.hero-media { position: relative; overflow: hidden; min-height: inherit; }
-.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-@media (max-width: 900px) {
-  .hero-media { min-height: 320px; }
 }
 
 /* natural-ratio image (no forced crop) */
