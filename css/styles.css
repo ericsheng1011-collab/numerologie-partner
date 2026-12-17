@@ -121,7 +121,8 @@ ul { list-style: none; }
 
 /* ── Hero ── */
 .hero {
-  /* PLV1.jpg is 1719×2351. The NUMEROLOG1E wordmark spans x 388–1329
+  /* PLV1.webp is 1719×2351 — the same pixel grid as the source photo.
+     The NUMEROLOG1E wordmark spans x 388–1329
      (center 858.5). A 1389px-wide window starting at x 164 centers that
      lockup, still ends above the sandals (y 1646), and keeps the logo intact. */
   --hero-crop-x: 164;
