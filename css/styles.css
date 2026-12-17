@@ -121,27 +121,30 @@ ul { list-style: none; }
 
 /* ── Hero ── */
 .hero {
-  /* PLV1.jpg is 1719×2351. Cap the portrait by the viewport so the full
-     frame fits beside the copy without cropping head, sides, or sandals. */
-  --hero-photo-max: calc(100svh - 5.25rem);
+  /* PLV1.jpg is 1719×2351. Show a window that drops the white left margin
+     (so the portrait sits against the copy) and ends above the sandals.
+     Wordmark occupies roughly y 1060–1162; keep that fully inside the frame. */
+  --hero-crop-x: 330;
+  --hero-crop-b: 1646;
+  --hero-vis-w: 1389; /* 1719 - 330 */
   position: relative;
   background: var(--cobalt);
   color: var(--cream);
-  display: grid;
-  align-items: stretch;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  grid-template-columns: minmax(0, 1fr) min(46vw, calc(var(--hero-photo-max) * 1719 / 2351));
-  align-items: stretch;
+  grid-template-columns: minmax(0, 40rem) minmax(240px, 1fr);
+  align-items: center;
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+  column-gap: 0;
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
-  padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 3.5vh, 2.35rem) 1.25rem clamp(1.5rem, 3.5vh, 2.35rem) 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -191,13 +194,21 @@ ul { list-style: none; }
 
 .hero-media {
   position: relative;
-  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+  max-width: 500px;
+  justify-self: start;
+  aspect-ratio: var(--hero-vis-w) / var(--hero-crop-b);
   background: var(--cobalt);
 }
 
 .hero-media img {
-  width: 100%;
+  position: absolute;
+  top: 0;
+  left: calc(100% * -1 * var(--hero-crop-x) / var(--hero-vis-w));
+  width: calc(100% * 1719 / var(--hero-vis-w));
   height: auto;
+  max-width: none;
   display: block;
 }
 
@@ -219,6 +230,10 @@ ul { list-style: none; }
   gap: 0.75rem;
   margin-top: 0.75rem;
   position: relative;
+}
+
+@media (min-width: 901px) {
+  .hero .btn-row { flex-wrap: nowrap; }
 }
 
 .btn {
@@ -832,11 +847,19 @@ textarea { min-height: 140px; resize: vertical; }
     grid-template-columns: 1fr 1fr;
   }
   .stat-row { grid-template-columns: 1fr 1fr; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-media img {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
-    height: auto;
-    max-height: none;
+  }
+  .hero-copy {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    padding-bottom: 1.1rem;
+  }
+  .hero-media {
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
   }
 }
 
