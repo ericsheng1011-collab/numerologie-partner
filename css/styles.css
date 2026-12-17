@@ -121,12 +121,12 @@ ul { list-style: none; }
 
 /* ── Hero ── */
 .hero {
-  /* PLV1.jpg is 1719×2351. Show a window that drops the white left margin
-     (so the portrait sits against the copy) and ends above the sandals.
-     Wordmark occupies roughly y 1060–1162; keep that fully inside the frame. */
-  --hero-crop-x: 330;
+  /* PLV1.jpg is 1719×2351. The NUMEROLOG1E wordmark spans x 388–1329
+     (center 858.5). A 1389px-wide window starting at x 164 centers that
+     lockup, still ends above the sandals (y 1646), and keeps the logo intact. */
+  --hero-crop-x: 164;
   --hero-crop-b: 1646;
-  --hero-vis-w: 1389; /* 1719 - 330 */
+  --hero-vis-w: 1389;
   position: relative;
   background: var(--cobalt);
   color: var(--cream);
